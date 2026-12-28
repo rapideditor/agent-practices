@@ -20,7 +20,7 @@ Each skill lives at [`templates/.claude/skills/<name>/SKILL.md`](templates/.clau
 | Skill | What it does | Edits files? | Invoked by |
 |-------|--------------|--------------|------------|
 | [`/bughunt`](templates/.claude/skills/bughunt/SKILL.md) | Hunts for logic bugs in the current batch of work, using parallel reviewers and randomized invariant tests | No, report only | you |
-| [`/checkup`](templates/.claude/skills/checkup/SKILL.md) | Checks a repo after time away: baseline build and tests, security alerts, outdated dependencies, sync drift, and what a newer model would do differently | No, report only | you or the agent |
+| [`/checkup`](templates/.claude/skills/checkup/SKILL.md) | Checks a repo after time away: baseline build and tests, security alerts, outdated dependencies, sync drift, and what a newer model would do differently. `/checkup new model` reviews just the agent instructions | No, report only | you or the agent |
 | [`/commit`](templates/.claude/skills/commit/SKILL.md) | Stages and commits all changes with a summarized message (doesn't push) | Commits | you |
 | [`/reflect`](templates/.claude/skills/reflect/SKILL.md) | Brings docs, agent instructions, and project knowledge up to date with recent work, and prunes stale notes | Yes, docs | you or the agent |
 | [`/release`](templates/.claude/skills/release/SKILL.md) | Prepares a release: validates the version, updates `CHANGELOG.md`, bumps `package.json` | Yes | you |
