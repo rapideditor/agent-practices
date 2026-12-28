@@ -35,7 +35,7 @@ Each skill lives at [`templates/.claude/skills/<name>/SKILL.md`](templates/.clau
 Alongside the synced templates, this repo keeps knowledge that applies across projects. It's written for agents and never synced: the synced `AGENTS.md` tells agents in each project to read the lessons before their first change in a session, and the playbooks before an upgrade.
 
 - [`playbooks/`](playbooks/README.md): step-by-step guides for one-time upgrades, like switching from ESLint to oxlint or moving to TypeScript 7. `/checkup` lists the ones that apply to a project.
-- [`lessons/`](lessons/README.md): gotchas with the tools we use, grouped by topic (Bun, TypeScript, packaging, git, shell).
+- [`lessons/`](lessons/README.md): gotchas with the tools we use, grouped by topic (e.g. Bun, TypeScript, packaging, git). [Its index](lessons/README.md#index) lists them all.
 
 Each folder's `README.md` is the index, plus the format for new entries. New playbooks and lessons come from real work in downstream projects: `/reflect` suggests additions, and they land here as PRs.
 

@@ -33,7 +33,8 @@ npm login    # if needed, session tokens last 2 hours
 bun publish  # for a prerelease (A.B.C-pre.D), use `bun publish --tag next` instead
 ```
 
-Set as latest release on GitHub:
+Create the release on GitHub:
 - Open https://github.com/{owner}/{repo}/blob/main/CHANGELOG.md and copy the URL to the new release
 - Open https://github.com/{owner}/{repo}/tags and pick the new tag you just pushed
 - There should be a link like "create a release from the tag", click that, and paste in the link to the changelog.
+- Choose "Set as the latest release", or for a prerelease, "Set as a pre-release".
