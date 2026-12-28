@@ -60,8 +60,8 @@ These are for issues, PRs and commit messages:
 - If you notice other work worth doing, list it at the end instead of doing it.
 
 ### Secrets hygiene
-- Before making any edit or commit, ask: **could this write a secret in plaintext somewhere it shouldn't be?**
-- Never put tokens, keys, or passwords in plaintext in any unencrypted file.
+- **Never write a token, key or password to a file in plaintext.**
+- Before an edit or a commit, check that it won't expose a secret in a less obvious place, such as a test fixture, a log, a code comment or the commit message.
 
 ### Comments
 - **Never remove comments** when modifying files unless:
