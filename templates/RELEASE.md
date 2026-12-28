@@ -30,7 +30,7 @@ git add . && git commit -m "$VERSION"
 git tag "$VERSION"
 git push origin main "$VERSION"
 npm login    # if needed, session tokens last 2 hours
-bun publish
+bun publish  # for a prerelease (A.B.C-pre.D), use `bun publish --tag next` instead
 ```
 
 Set as latest release on GitHub:
