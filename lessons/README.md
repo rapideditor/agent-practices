@@ -2,9 +2,9 @@
 
 Gotchas and facts about the tools we use, collected from real work across projects. Each one cost someone time once; reading it should save the next agent that time.
 
-Lessons aren't synced into downstream projects. An agent in a downstream project fetches this index at session start, then reads the files for the tools that project uses. Links below are relative, so fetch them from the same base URL as this file.
+Lessons aren't synced into downstream projects. An agent in a downstream project fetches this index before its first change in a session, then reads the files for the tools that project uses. Links below are relative, so fetch them from the same base URL as this file.
 
-Because they're read at the start of every session, keep the files short: one bold sentence per lesson and a line or two after it. Delete lessons that no longer apply, rather than letting the files grow.
+Because they're read in most sessions, keep the files short: one bold sentence per lesson and a line or two after it. Delete lessons that no longer apply, rather than letting the files grow.
 
 ## Index
 
