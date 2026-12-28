@@ -14,7 +14,7 @@ This avoids the "rewrite my own instructions mid-run" problem.
 2. **Full sync.** For each file in the source manifest: check versions, fetch, substitute project-specific values, write with file-edit tools, update the local manifest row.
 3. **Hygiene.** Check `package.json` `license` and `repository`, check the license year (every run), and flag orphaned files.
 
-The critical safety rules (no `sed`, preserve comments, use file-edit tools) are written into the sync skill itself, so a fresh repo with an empty `AGENTS.md` still syncs safely.
+The critical safety rules (no `sed`, preserve comments, use file-edit tools) are written into the sync skill itself, so a fresh repo with an empty `AGENTS.md` still syncs safely. They're stricter than `AGENTS.md`, which allows a script for a mechanical change across many files (v8, Dec 2026): a sync merges each file by hand, so there's nothing mechanical to script.
 
 Bumping the sync skill makes every downstream project's next `/sync` stop after Phase 1. So migration steps go in per-file instructions where possible (e.g. moving `SCRATCHPAD.md` lives under `knowledge/README.md`), not in the sync skill.
 
@@ -35,9 +35,9 @@ Downstream copies are expected to drift. The local manifest's Notes column recor
 
 `playbooks/` and `lessons/` are fetched, and only the entries that apply. Syncing them would copy every lesson into every project and make each update a version bump. The synced `AGENTS.md` points at their indexes, and `/reflect` suggests additions without editing them. ([#7](https://github.com/rapideditor/agent-practices/pull/7))
 
-## Lessons are read at session start (Nov 2026)
+## Lessons are read before the first change in a session (Nov 2026, updated Dec 2026)
 
-At first, lessons were fetched only "when relevant", like playbooks. In practice that meant before an upgrade, so everyday work never saw them. They're now read at the start of every downstream session, for the tools the project uses. That's cheap while the files stay short (about 9 KB for all of them in Nov 2026), so the lessons README asks for short entries and regular pruning. Playbooks are still read only before an upgrade.
+At first, lessons were fetched only "when relevant", like playbooks. In practice that meant before an upgrade, so everyday work never saw them. So they moved to the start of every downstream session, for the tools the project uses. By Dec 2026 they had grown from about 9 KB to 14 KB, and sessions that only answer a question or triage issues don't need them, so they're now read before the first change to code, build or packaging. They still have to stay cheap, so the lessons README asks for short entries and regular pruning. Playbooks are still read only before an upgrade.
 
 This whole repo is written for agents. Its users are agents starting sessions in any of the downstream projects, so its structure, wording and fetch paths should suit them, even where a layout for people would differ. The raw files are fetched with `curl` rather than a web-fetch tool, because those can summarize the page and drop details.
 
