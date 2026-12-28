@@ -14,6 +14,8 @@ The [`knowledge/`](knowledge/README.md) folder holds notes for agents and people
 
 At session start, read `knowledge/current.md` if it exists, and pull in the other files when they're relevant. Update them as you work. [`knowledge/README.md`](knowledge/README.md) says what goes where, and how to prune.
 
+Session-start reading, here and in "Private notes" below, is for the main session. A subagent reads only what its brief needs.
+
 ### Design docs
 
 If this project has a `design/` folder, it holds design docs for the larger systems: what each one owns, the decisions behind it, and where it's heading. `design/README.md` lists them.
@@ -31,7 +33,7 @@ Files named `PRIVATE.*` (e.g. `PRIVATE.md`, `PRIVATE.json`) are gitignored, and 
 
 ## Skills
 
-This project has reusable agent skills in `.claude/skills/`: one folder per skill, each with a `SKILL.md` in the open Agent Skills format. Claude Code and VS Code Copilot both find them there and list them in the `/` menu (or equivalent). When a task matches an existing skill, prefer invoking it over improvising — the skills encode project-specific conventions.
+This project has reusable agent skills in `.claude/skills/`: one folder per skill, each with a `SKILL.md` in the open Agent Skills format. Claude Code and VS Code Copilot both find them there and list them in the `/` menu (or equivalent). When a task matches an existing skill, prefer invoking it over improvising — the skills encode project-specific conventions. Some skills run only when the user types the command (`disable-model-invocation: true`). If one of those fits, suggest it to the user.
 
 ## Shared playbooks and lessons
 
