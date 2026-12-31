@@ -11,10 +11,10 @@ Consequence: anything that must happen on *every* run, not just when a file's ve
 This avoids the "rewrite my own instructions mid-run" problem.
 
 1. **Bootstrap.** Update the sync skill and `AGENTS.md` if their canonical versions are higher. If the sync skill changed, stop and ask the user to re-run, because the skill in memory is now stale.
-2. **Full sync.** For each file in the source manifest: check versions, fetch, substitute project-specific values, write with file-edit tools, update the local manifest row.
+2. **Full sync.** For each file in the source manifest: check versions, fetch, substitute project-specific values, merge or copy the file, update the local manifest row.
 3. **Hygiene.** Check `package.json` `license` and `repository`, check the license year (every run), and flag orphaned files.
 
-The critical safety rules (no `sed`, preserve comments, use file-edit tools) are written into the sync skill itself, so a fresh repo with an empty `AGENTS.md` still syncs safely. They're stricter than `AGENTS.md`, which allows a script for a mechanical change across many files (v8, Dec 2026): a sync merges each file by hand, so there's nothing mechanical to script.
+The critical safety rules (merge with file-editing tools, preserve comments) are written into the sync skill itself, so a fresh repo with an empty `AGENTS.md` still syncs safely. They're stricter than `AGENTS.md`, which allows a script for a mechanical change across many files (v8, Dec 2026), because a merge needs judgment. The one mechanical case is a file with nothing to merge, such as most skills. Since v6 (Dec 2026), the agent copies those exactly, which is safer than retyping them.
 
 Bumping the sync skill makes every downstream project's next `/sync` stop after Phase 1. So migration steps go in per-file instructions where possible (e.g. moving `SCRATCHPAD.md` lives under `knowledge/README.md`), not in the sync skill.
 
