@@ -49,3 +49,11 @@ Each project keeps its notes in a committed `knowledge/` folder, replacing the g
 - `design/` stays a separate, optional folder: design docs are longer-lived, and written for people as much as agents.
 - No `.gitattributes` line for `knowledge/`: `*.md linguist-documentation` already covers it.
 - Size budgets are in KB, not lines. Rapid's `completed.md` was 130 lines but 46 KB, because each entry was one long paragraph. The numbers: `current.md` is read every session, so about 8 KB (2k tokens). Other files are read on demand, so about 40 KB (10k tokens) each, which Rapid's larger files showed is still usable in one read. About 100 KB is the hard ceiling, since Claude Code's Read tool refuses files over about 25k tokens. Past 40 KB, split by topic rather than only pruning, so each read stays targeted.
+
+## `/handoff` runs only when the user types it (Dec 2026)
+
+It moves work to a session in another project when a conversation drifts there, because VS Code's session history only shows sessions for the open folder.
+- Only the user can start it, because it sends a message to another session. Agents can still suggest it, as `AGENTS.md` says. The cost is that asking for a handoff in plain words doesn't start it.
+- It leaves no note in the project the work came from. The old session's last message says where the work went.
+- It's synced like the other skills, rather than kept in `~/.claude/skills`, where a copy could drift. Only the sending project needs it.
+- It describes what the agent needs to do, and names Claude Code's tools only as an example, so it isn't tied to one harness. If the harness can't message or start sessions, the user pastes the message.
