@@ -7,3 +7,5 @@
 **In zsh, a word starting with `=` expands to a command's path**, so `echo ====` fails with "==== not found". Quote it, or use `printf`. (verified: zsh 5.9, 2026-11)
 
 **macOS (BSD) `sed` has no `\b` word boundary, and it fails silently.** `sed 's/\bfoo\b/bar/'` matches nothing and exits 0, so a rename looks done when it isn't. Use `perl -pi -e` for word-boundary edits. (verified: macOS 27 sed, 2026-12)
+
+**zsh applies history-style modifiers to `$var:x`, even inside double quotes.** `"$ref:lib/x"` lowercases the value and drops the `l`, `"$sha:refs/heads/main"` loses the `r`, and `"$ref:src/x"` fails with "bad substitution". This breaks `git show "$ref:path"` and `git push origin "$sha:refs/heads/main"`, often with a confusing git error. Always write `"${ref}:path"`. bash doesn't do this. (verified: zsh 5.9, 2026-12)
