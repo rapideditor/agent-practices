@@ -52,7 +52,7 @@ Each project keeps its notes in a committed `knowledge/` folder, replacing the g
 
 ## `/handoff` runs only when the user types it (Dec 2026)
 
-It moves work to a session in another project when a conversation drifts there, because VS Code's session history only shows sessions for the open folder.
+It moves work to a session in another project when a conversation drifts there, because VS Code's session history only shows sessions for the open folder. Since v2 (Jan 2027) it also covers a new session in the same project, for work that should continue apart from the current conversation. The message is the same either way. What differs is which session to pick, and that both may share one checkout.
 - Only the user can start it, because it sends a message to another session. Agents can still suggest it, as `AGENTS.md` says. The cost is that asking for a handoff in plain words doesn't start it.
 - It leaves no note in the project the work came from. The old session's last message says where the work went.
 - It's synced like the other skills, rather than kept in `~/.claude/skills`, where a copy could drift. Only the sending project needs it.
